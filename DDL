@@ -1,0 +1,110 @@
+Definition: DDL is used to create, modify, and delete database structures such as tables and databases.
+
+Think of DDL like constructing a house.
+
+Before placing furniture inside a house, we need to build:
+- Walls
+- Rooms
+- Doors
+- Windows
+Similarly, before storing employee information, we need to create a table.
+Why do we use DDL?
+Suppose a company wants to maintain employee information.
+
+First, we need to define:
+- Employee ID
+- Employee name
+- Employee salary
+- Employee email
+We use DDL to create this structure.
+Important DDL commands
+There are five commonly discussed DDL commands:
+Command	Purpose
+CREATE	Creates a database or table
+ALTER	Changes an existing table structure
+DROP	Deletes a database or table
+TRUNCATE	Removes all rows from a table
+RENAME	Changes a table name
+1. CREATE
+Used to create a new database or table.
+
+Example:
+CREATE DATABASE CompanyDB;
+
+
+What happens here?
+- CREATE tells SQL to create something.
+- DATABASE specifies that we want a database.
+- CompanyDB is the database name.
+Now let's create an employee table.
+CREATE TABLE Employee (
+    id INT,
+    name VARCHAR(100),
+    salary DOUBLE,
+    email VARCHAR(100)
+);
+
+
+What happens internally from our perspective?
+
+SQL creates a table structure with four columns.
+Employee table structure
+id	INT
+name	VARCHAR(100)
+salary	DOUBLE
+email	VARCHAR(100)
+Table structure created
+
+Important: We have created the structure, but we haven't inserted any employee records yet.
+2. ALTER
+Used to modify the structure of an existing table.
+
+For example, suppose the company now wants to store employee phone numbers.
+
+But our existing table doesn't have a phone column.
+
+We can use:
+ALTER TABLE Employee
+ADD phone VARCHAR(15);
+
+
+Now the Employee table has five columns.
+
+Another example:
+ALTER TABLE Employee
+DROP COLUMN phone;
+
+
+This removes the phone column and its stored values.
+
+Real-world usage: When an application needs a new field, such as employee department, we can modify the existing database structure using ALTER.
+3. DROP
+Used to completely remove a database object, such as a table.
+DROP TABLE Employee;
+
+
+What happens?
+- The Employee table is removed.
+- Its structure is removed.
+- Its stored records are removed.
+Be careful: This is different from deleting individual employee records.
+4. TRUNCATE
+Used to remove all records from a table while keeping its structure.
+TRUNCATE TABLE Employee;
+
+
+Imagine the table contains 100 employees.
+
+After TRUNCATE:
+- All 100 records are removed.
+- The Employee table still exists.
+- Its columns remain.
+5. RENAME
+Used to change an existing table's name.
+ALTER TABLE Employee
+RENAME TO Staff;
+
+
+Now the table is called Staff instead of Employee.
+
+Syntax can vary slightly between database systems.
