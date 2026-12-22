@@ -1,0 +1,85 @@
+1. Numeric data types
+Used to store numbers.
+Data type	Meaning	Example
+INT	Whole numbers	25, 100, -5
+BIGINT	Large whole numbers	9876543210
+SMALLINT	Smaller-range whole numbers	100
+TINYINT	Very small-range whole numbers	10
+DECIMAL(p,s)	Exact decimal numbers	1250.50
+FLOAT	Approximate decimal numbers	12.567
+REAL	Approximate decimal numbers	45.67
+Example:
+CREATE TABLE Products (
+    ProductID INT,
+    Price DECIMAL(10,2),
+    Quantity INT
+);
+
+
+Here:
+- ProductID stores whole numbers.
+- Price stores decimal values.
+- Quantity stores whole numbers.
+2. String / Character data types
+Used to store text, names, descriptions, etc.
+Data type	Meaning	Example
+CHAR(n)	Fixed-length text	'ABC'
+VARCHAR(n)	Variable-length text	'Varun'
+TEXT	Longer text	Product description
+NCHAR(n)	Fixed-length Unicode text	'Hello'
+NVARCHAR(n)	Variable-length Unicode text	'Varun'
+Example:
+CREATE TABLE Employees (
+    FirstName VARCHAR(100),
+    LastName VARCHAR(100),
+    Gender CHAR(1)
+);
+
+
+Here:
+- FirstName stores a name.
+- LastName stores a surname.
+- Gender stores a single character.
+3. Date and Time data types
+Used to store dates and time values.
+Data type	Meaning	Example
+DATE	Stores date	2026-12-22
+TIME	Stores time	10:30:00
+DATETIME	Stores date and time	2026-12-22 10:30:00
+TIMESTAMP	Date/time representation; meaning varies by database	Database-dependent
+DATETIME2	Higher-precision date and time (SQL Server)	2026-12-22 10:30:00
+Example:
+CREATE TABLE Employees (
+    EmployeeID INT,
+    DateOfBirth DATE,
+    JoiningDate DATETIME
+);
+
+
+4. Boolean data type
+Used to represent true or false values.
+Data type	Meaning	Example
+BOOLEAN	True or False	TRUE, FALSE
+BIT	Bit values (often used for Boolean-like data)	1, 0
+Example:
+CREATE TABLE Students (
+    StudentID INT,
+    IsActive BOOLEAN
+);
+
+
+Here, IsActive can indicate whether a student is active or not. Exact Boolean support varies between databases.
+5. Binary data types
+Used to store binary information rather than ordinary text.
+Data type	Meaning
+BINARY(n)	Fixed-length binary data
+VARBINARY(n)	Variable-length binary data
+BLOB	Large binary objects
+Examples of binary information include images, documents and other files.
+6. Other data types
+Some databases provide additional specialized types.
+Data type	Purpose
+JSON	Stores JSON data
+XML	Stores XML data
+UUID	Stores unique identifiers
+ARRAY	Stores collections of values (database-dependent)
