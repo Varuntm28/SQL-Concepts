@@ -1,0 +1,231 @@
+Atomicity:
+
+Atomicity means all operations in a transaction must succeed, or all operations must be rolled back.
+
+In simple words:
+
+It follows the principle of ALL or NOTHING.
+Real-world example
+Suppose you transfer ₹2,000 from Account A to Account B.
+
+Two operations:
+UPDATE Accounts
+SET Balance = Balance - 2000
+WHERE AccountID = 101;
+
+
+UPDATE Accounts
+SET Balance = Balance + 2000
+WHERE AccountID = 102;
+
+
+Imagine the first operation succeeds but the second operation fails.
+
+Atomicity ensures that the first operation is also undone.
+Atomicity workflow
+Start transaction
+
+Deduct ₹2,000 from Account A
+Add ₹2,000 to Account B
+Both succeed
+COMMIT
+Save both changes.
+
+One fails
+ROLLBACK
+Undo both changes.
+
+
+
+Why is Atomicity used?
+- Prevents incomplete transactions.
+- Prevents money from disappearing during transfers.
+- Maintains reliable database operations.
+- Prevents partial updates.
+Where is Atomicity used?
+- Banking transactions.
+- Online shopping payments.
+- Ticket booking.
+- Fund transfers.
+- Employee salary processing.
+
+
+5. Consistency
+Consistency means a transaction must take the database from one valid state to another valid state.
+
+In simple words:
+
+The database must follow all defined rules before and after a transaction.
+Real-world example: Bank balance
+Suppose:
+
+Account A = ₹10,000
+
+Account B = ₹5,000
+
+Total money = ₹15,000.
+
+You transfer ₹2,000 from A to B.
+
+After the transaction:
+
+Account A = ₹8,000
+
+Account B = ₹7,000
+
+Total money = ₹15,000.
+
+The total amount remains unchanged.
+
+This is an example of maintaining a business rule.
+SQL example
+Suppose we have an Accounts table:
+CREATE TABLE Accounts (
+    AccountID INT PRIMARY KEY,
+    Balance DECIMAL(10,2) CHECK (Balance >= 0)
+);
+
+
+Here:
+- AccountID must be unique.
+- Balance cannot be negative because of the CHECK constraint.
+Now consider:
+UPDATE Accounts
+SET Balance = -5000
+WHERE AccountID = 101;
+
+
+The database rejects this update because it violates the CHECK constraint.
+
+Consistency ensures that database rules are respected.
+Why is Consistency used?
+- Prevents invalid data.
+- Maintains database rules.
+- Ensures correct relationships between tables.
+- Prevents invalid account balances and duplicate identifiers.
+Where is Consistency used?
+- Banking applications.
+- Inventory management.
+- Employee management.
+- E-commerce applications.
+- University management systems.
+Important difference:
+
+Atomicity ensures all operations happen or none happen.
+
+Consistency ensures the transaction follows database rules and preserves valid states.
+
+
+6. Isolation
+Isolation means multiple transactions running at the same time should not improperly interfere with each other.
+
+Let's understand with an example.
+Real-world example: Two people booking the same ticket
+Imagine a cinema has only one available seat.
+
+Two customers try to book the same seat at almost the same time.
+- Customer A tries to book Seat 10.
+- Customer B also tries to book Seat 10.
+Without proper isolation, both transactions might read that the seat is available before either transaction updates it.
+
+Both could attempt to book the same seat.
+
+This creates a conflict.
+
+Isolation helps the database coordinate concurrent transactions so that the seat cannot be successfully sold twice.
+What happens without Isolation?
+Imagine this situation:
+Time	Customer A	Customer B
+1	Checks Seat 10	
+2	Seat available	Checks Seat 10
+3		Seat available
+4	Books Seat 10	
+5		Books Seat 10
+Both customers may believe they booked the same seat if the application does not protect the operation.
+How does Isolation help?
+The database uses transaction isolation mechanisms, such as locks and concurrency control, to coordinate access.
+
+For example, in MySQL with InnoDB:
+START TRANSACTION;
+
+SELECT *
+FROM Seats
+WHERE SeatID = 10
+FOR UPDATE;
+
+UPDATE Seats
+SET Status = 'BOOKED'
+WHERE SeatID = 10
+AND Status = 'AVAILABLE';
+
+COMMIT;
+
+
+FOR UPDATE obtains a lock on the selected row so competing transactions must wait for the lock to be released.
+
+The conditional update also ensures that only an available seat is changed.
+Why is Isolation used?
+- Prevents conflicting updates.
+- Helps avoid duplicate bookings.
+- Protects data during simultaneous operations.
+- Maintains reliable results when multiple users access the database.
+Where is Isolation used?
+- Railway ticket booking.
+- Movie ticket booking.
+- Banking applications.
+- E-commerce purchases.
+- Inventory management.
+Isolation Levels
+SQL databases provide different isolation levels.
+Isolation level	Explanation
+Read Uncommitted	Can read changes that another transaction has not committed.
+Read Committed	Reads only committed data.
+Repeatable Read	Repeated reads of the same rows remain consistent within the transaction.
+Serializable	Provides the strongest standard isolation, making concurrent transactions behave as though executed sequentially.
+Example:
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+START TRANSACTION;
+
+SELECT *
+FROM Accounts;
+
+COMMIT;
+
+
+Note: Exact behavior and implementation vary between database systems.
+
+
+7. Durability
+Durability means once a transaction is committed, its changes must remain saved even if the system crashes or loses power.
+
+In simple words:
+
+Once you successfully save your transaction, the database should not lose those committed changes because of a system failure.
+Real-world example: Online payment
+Imagine you purchase a product online.
+1. You pay ₹2,000.
+2. The payment transaction is completed.
+3. The database commits the payment.
+4. Suddenly, the server restarts.
+After restarting, the payment information should still be available.
+
+That is Durability.
+How does SQL maintain Durability?
+Database systems use mechanisms such as:
+- Transaction logs.
+- Write-ahead logging (WAL).
+- Persistent storage.
+- Recovery mechanisms.
+For example, MySQL InnoDB uses redo logs to help recover committed changes after a crash.
+Why is Durability used?
+- Protects committed data.
+- Prevents loss of completed transactions.
+- Helps recover from system crashes.
+- Maintains reliable database records.
+Where is Durability used?
+- Banking transactions.
+- Payment gateways.
+- Order management.
+- Hospital management systems.
+- Financial applications.
