@@ -1,85 +1,179 @@
-1. Numeric data types
-Used to store numbers.
-Data type	Meaning	Example
-INT	Whole numbers	25, 100, -5
-BIGINT	Large whole numbers	9876543210
-SMALLINT	Smaller-range whole numbers	100
-TINYINT	Very small-range whole numbers	10
-DECIMAL(p,s)	Exact decimal numbers	1250.50
-FLOAT	Approximate decimal numbers	12.567
-REAL	Approximate decimal numbers	45.67
-Example:
-CREATE TABLE Products (
-    ProductID INT,
-    Price DECIMAL(10,2),
-    Quantity INT
-);
+# SQL Data Types
 
+## 1. Introduction
 
-Here:
-- ProductID stores whole numbers.
-- Price stores decimal values.
-- Quantity stores whole numbers.
-2. String / Character data types
-Used to store text, names, descriptions, etc.
-Data type	Meaning	Example
-CHAR(n)	Fixed-length text	'ABC'
-VARCHAR(n)	Variable-length text	'Varun'
-TEXT	Longer text	Product description
-NCHAR(n)	Fixed-length Unicode text	'Hello'
-NVARCHAR(n)	Variable-length Unicode text	'Varun'
-Example:
-CREATE TABLE Employees (
-    FirstName VARCHAR(100),
-    LastName VARCHAR(100),
-    Gender CHAR(1)
-);
+SQL Data Types define what type of data can be stored in a table column.
 
+For example:
+- Student ID → Number
+- Student Name → Text
+- Date of Birth → Date
+- Fees → Decimal
 
-Here:
-- FirstName stores a name.
-- LastName stores a surname.
-- Gender stores a single character.
-3. Date and Time data types
+## 2. Types of SQL Data Types
+
+### A. Numeric Data Types
+
+Used to store numerical values.
+
+| Data Type | Description | Example |
+|---|---|---|
+| INT | Stores whole numbers | 100 |
+| BIGINT | Stores large whole numbers | 9876543210 |
+| SMALLINT | Stores small whole numbers | 100 |
+| DECIMAL(p,s) | Stores exact decimal values | 45000.50 |
+| FLOAT | Stores approximate decimal values | 45.67 |
+| DOUBLE | Stores approximate decimal values with more precision | 123.456 |
+
+### B. String Data Types
+
+Used to store text, names, addresses, etc.
+
+| Data Type | Description | Example |
+|---|---|---|
+| CHAR(n) | Fixed-length text | ABC |
+| VARCHAR(n) | Variable-length text | Varun |
+| TEXT | Stores long text | Address |
+
+### C. Date and Time Data Types
+
 Used to store dates and time values.
-Data type	Meaning	Example
-DATE	Stores date	2026-12-22
-TIME	Stores time	10:30:00
-DATETIME	Stores date and time	2026-12-22 10:30:00
-TIMESTAMP	Date/time representation; meaning varies by database	Database-dependent
-DATETIME2	Higher-precision date and time (SQL Server)	2026-12-22 10:30:00
-Example:
-CREATE TABLE Employees (
-    EmployeeID INT,
-    DateOfBirth DATE,
-    JoiningDate DATETIME
+
+| Data Type | Description | Example |
+|---|---|---|
+| DATE | Stores date | 2026-12-23 |
+| TIME | Stores time | 10:30:00 |
+| DATETIME | Stores date and time | 2026-12-23 10:30:00 |
+| TIMESTAMP | Stores date and time | 2026-12-23 10:30:00 |
+| YEAR | Stores year (MySQL) | 2026 |
+
+### D. Boolean Data Types
+
+Used to store TRUE or FALSE values.
+
+| Data Type | Description | Example |
+|---|---|---|
+| BOOLEAN | Stores true or false | TRUE |
+| BOOL | Boolean alias in some databases | FALSE |
+
+### E. Binary Data Types
+
+Used to store binary information such as images and files.
+
+| Data Type | Description |
+|---|---|
+| BINARY | Fixed-length binary data |
+| VARBINARY | Variable-length binary data |
+| BLOB | Binary large object |
+
+## 3. Explanation with Examples
+
+### 1. INT
+
+INT is used to store whole numbers without decimal points.
+
+```sql
+CREATE TABLE Student (
+    student_id INT,
+    age INT,
+    marks INT
 );
+```
 
+### 2. VARCHAR
 
-4. Boolean data type
-Used to represent true or false values.
-Data type	Meaning	Example
-BOOLEAN	True or False	TRUE, FALSE
-BIT	Bit values (often used for Boolean-like data)	1, 0
-Example:
-CREATE TABLE Students (
-    StudentID INT,
-    IsActive BOOLEAN
+VARCHAR is used to store variable-length text.
+
+```sql
+CREATE TABLE Student (
+    student_name VARCHAR(100)
 );
+```
 
+VARCHAR(100) means the column can store up to 100 characters.
 
-Here, IsActive can indicate whether a student is active or not. Exact Boolean support varies between databases.
-5. Binary data types
-Used to store binary information rather than ordinary text.
-Data type	Meaning
-BINARY(n)	Fixed-length binary data
-VARBINARY(n)	Variable-length binary data
-BLOB	Large binary objects
-Examples of binary information include images, documents and other files.
-6. Other data types
-Some databases provide additional specialized types.
-Data type	Purpose
-JSON	Stores JSON data
-XML	Stores XML data
-UUID	Stores unique identifiers
-ARRAY	Stores collections of values (database-dependent)
+### 3. CHAR
+
+CHAR is used to store fixed-length text.
+
+```sql
+CREATE TABLE Student (
+    gender CHAR(1)
+);
+```
+
+### 4. DECIMAL
+
+DECIMAL is used to store exact decimal values.
+
+```sql
+CREATE TABLE Student (
+    fees DECIMAL(10,2)
+);
+```
+
+- 10 → Total number of digits.
+- 2 → Number of digits after the decimal point.
+
+Example: 12345678.90
+
+### 5. DATE
+
+DATE is used to store date values.
+
+```sql
+CREATE TABLE Student (
+    date_of_birth DATE
+);
+```
+
+### 6. BOOLEAN
+
+BOOLEAN is used to store TRUE or FALSE values.
+
+```sql
+CREATE TABLE Student (
+    is_active BOOLEAN
+);
+```
+
+## 4. Practical Example – University Database
+
+```sql
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    email VARCHAR(150),
+    phone_number VARCHAR(15),
+    date_of_birth DATE,
+    admission_date DATE,
+    fees DECIMAL(10,2),
+    is_active BOOLEAN
+);
+```
+
+### Data Type Selection
+
+| Column | Data Type | Reason |
+|---|---|---|
+| student_id | INT | Stores student ID |
+| student_name | VARCHAR(100) | Stores student name |
+| email | VARCHAR(150) | Stores email |
+| phone_number | VARCHAR(15) | Preserves leading zeros and country code |
+| date_of_birth | DATE | Stores date of birth |
+| admission_date | DATE | Stores admission date |
+| fees | DECIMAL(10,2) | Stores exact fees |
+| is_active | BOOLEAN | Stores active status |
+
+## 5. Important Points
+
+- INT is used for whole numbers.
+- VARCHAR is used for variable-length text.
+- CHAR is used for fixed-length text.
+- DECIMAL is used for exact decimal values.
+- DATE is used for date values.
+- TIME is used for time values.
+- BOOLEAN is used for true or false values.
+- BLOB is used for binary data.
+
+**Note:** SQL data types and their behavior may vary between MySQL, PostgreSQL, SQL Server, and Oracle.
